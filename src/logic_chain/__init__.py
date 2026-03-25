@@ -1,4 +1,4 @@
-"""causal-engine: Standalone causal inference library.
+"""logic-chain: Standalone causal inference library.
 
 Discovery → Graph → Identify → Estimate → Refute
 """

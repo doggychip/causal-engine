@@ -5,7 +5,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from causal_engine.estimate.base import CausalEstimate, CausalEstimand, CausalEstimator
+from logic_chain.estimate.base import CausalEstimate, CausalEstimand, CausalEstimator
 from .base import RefutationResult, Refuter
 
 

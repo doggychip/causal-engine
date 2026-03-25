@@ -1,5 +1,5 @@
 [project]
-name = "causal-engine"
+name = "logic-chain"
 version = "0.1.0"
 description = "Standalone causal inference engine: discovery, identification, estimation, refutation"
 requires-python = ">=3.9"

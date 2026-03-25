@@ -4,7 +4,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from causal_engine import CausalGraph, EdgeType, EvidenceStrength
+from logic_chain import CausalGraph, EdgeType, EvidenceStrength
 
 
 @pytest.fixture
