@@ -45,6 +45,55 @@ class TestEstimators:
         lo, hi = est.confidence_interval
         assert lo < 2.0 < hi, f"CI ({lo}, {hi}) should contain true ATE=2.0"
 
+    def test_dml_se_scales_with_n(self, estimand):
+        """Regression: DML SE must shrink as n grows (proportional to 1/sqrt(n)).
+
+        The old formula computed asymptotic variance instead of SE,
+        producing CIs that were sqrt(n) too wide.
+        """
+        import pandas as pd
+
+        ses = []
+        for n in [200, 1000, 5000]:
+            np.random.seed(42)
+            Z = np.random.randn(n)
+            T = (0.5 * Z + np.random.randn(n) > 0).astype(int)
+            Y = 2.0 * T + 1.5 * Z + np.random.randn(n)
+            data = pd.DataFrame({"T": T, "Y": Y, "Z": Z})
+            est = DoubleMLEstimator(n_folds=3).estimate(data, estimand)
+            ses.append(est.std_error)
+
+        # SE should decrease as n increases
+        assert ses[0] > ses[1] > ses[2], (
+            f"DML SE should shrink with larger n: {ses}"
+        )
+        # SE at n=1000 should be roughly 1/sqrt(5) of SE at n=200
+        ratio = ses[0] / ses[1]
+        assert 1.5 < ratio < 4.0, (
+            f"SE ratio (n=200 vs n=1000) is {ratio:.2f}, expected ~sqrt(5)=2.24"
+        )
+
+    def test_dml_ci_contains_true_ate(self, estimand):
+        """DML confidence interval should contain the true ATE=2.0."""
+        np.random.seed(42)
+        import pandas as pd
+        n = 2000
+        Z = np.random.randn(n)
+        T = (0.5 * Z + np.random.randn(n) > 0).astype(int)
+        Y = 2.0 * T + 1.5 * Z + np.random.randn(n)
+        data = pd.DataFrame({"T": T, "Y": Y, "Z": Z})
+
+        est = DoubleMLEstimator(n_folds=5).estimate(data, estimand)
+        lo, hi = est.confidence_interval
+        assert lo < 2.0 < hi, (
+            f"DML CI ({lo:.3f}, {hi:.3f}) should contain true ATE=2.0"
+        )
+        # CI width should be reasonable (not sqrt(n) too wide)
+        width = hi - lo
+        assert width < 1.0, (
+            f"DML CI width {width:.3f} is too wide (SE formula bug?)"
+        )
+
     def test_no_confounders(self, synthetic_ate_data):
         # Without adjusting for Z, estimate should be biased
         estimand = CausalEstimand(treatment="T", outcome="Y")
