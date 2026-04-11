@@ -80,8 +80,10 @@ class DoubleMLEstimator(CausalEstimator):
         theta = np.sum(t_residuals * y_residuals) / denom
 
         # Standard error via sandwich estimator
-        psi = t_residuals * (y_residuals - theta * t_residuals)
-        se = np.sqrt(np.mean(psi ** 2) / denom * n)
+        # psi_i = t_res_i * (y_res_i - theta * t_res_i) / E[t_res^2]
+        # SE = sqrt(Var(psi) / n) = sqrt(mean(psi^2) / n)
+        psi = t_residuals * (y_residuals - theta * t_residuals) / (denom / n)
+        se = np.sqrt(np.mean(psi ** 2) / n)
         ci = (theta - 1.96 * se, theta + 1.96 * se)
         p = 2 * (1 - stats.norm.cdf(abs(theta / (se + 1e-10))))
 

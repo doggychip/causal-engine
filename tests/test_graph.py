@@ -76,3 +76,33 @@ class TestDSeparation:
 
     def test_nonexistent_nodes(self, simple_chain):
         assert simple_chain.is_d_separated("X", "NONEXISTENT", set())
+
+    def test_chain_conditioned_blocks(self):
+        """Conditioning on a chain node blocks the path."""
+        g = CausalGraph()
+        g.add_edge("A", "B", EdgeType.CAUSES)
+        g.add_edge("B", "C", EdgeType.CAUSES)
+        assert g.is_d_separated("A", "C", {"B"})
+
+    def test_collider_descendant_activation(self):
+        """Conditioning on a descendant of a collider should activate it."""
+        g = CausalGraph()
+        g.add_edge("X", "C", EdgeType.CAUSES)
+        g.add_edge("Y", "C", EdgeType.CAUSES)
+        g.add_edge("C", "D", EdgeType.CAUSES)
+        # Unconditional: X and Y are d-separated (collider blocks)
+        assert g.is_d_separated("X", "Y", set())
+        # Conditioning on D (descendant of collider C) activates it
+        assert not g.is_d_separated("X", "Y", {"D"})
+
+    def test_collider_activation_with_extra_parent(self):
+        """Collider with additional parent: conditioning activates all paths."""
+        g = CausalGraph()
+        g.add_edge("A", "B", EdgeType.CAUSES)
+        g.add_edge("D", "B", EdgeType.CAUSES)
+        g.add_edge("B", "C", EdgeType.CAUSES)
+        # A and D are d-separated unconditionally (collider at B)
+        assert g.is_d_separated("A", "D", set())
+        # Conditioning on B or C should activate the collider
+        assert not g.is_d_separated("A", "D", {"B"})
+        assert not g.is_d_separated("A", "D", {"C"})

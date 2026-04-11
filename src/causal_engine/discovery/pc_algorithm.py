@@ -38,10 +38,12 @@ def conditional_independence_test(data: pd.DataFrame, x: str, y: str,
         return True, 1.0
 
     r, _ = stats.pearsonr(res_x, res_y)
-    n = len(data) - len(z_set)
-    if n <= 3:
+    n = len(data)
+    df = n - len(z_set) - 3
+    if df <= 0:
         return True, 1.0
-    z_score = 0.5 * np.log((1 + r) / (1 - r + 1e-10)) * np.sqrt(n - len(z_set) - 3)
+    r = np.clip(r, -1 + 1e-10, 1 - 1e-10)
+    z_score = 0.5 * np.log((1 + r) / (1 - r)) * np.sqrt(df)
     p_value = 2 * (1 - stats.norm.cdf(abs(z_score)))
     return p_value > alpha, p_value
 
@@ -81,23 +83,26 @@ def pc_algorithm(data: pd.DataFrame, variables: list[str],
         for e in to_remove:
             edges.discard(e)
 
-    # Orient v-structures
+    # Orient v-structures: for each triple i - k - j where i and j are
+    # NOT adjacent and k is NOT in sep(i, j), orient as i -> k <- j.
     directed: dict[tuple, str] = {}
-    for (i, j) in list(edges):
-        ni = set(
-            k for (a, b) in edges
-            for k in ([b] if a == i else [a] if b == i else [])
-            if k != j
-        )
-        nj = set(
-            k for (a, b) in edges
-            for k in ([b] if a == j else [a] if b == j else [])
-            if k != i
-        )
-        for k in ni & nj:
-            if k not in sep_sets.get((i, j), set()):
-                directed[(i, k)] = '→'
-                directed[(j, k)] = '→'
+    for k in range(n_vars):
+        # Find all pairs (i, j) that are both neighbors of k but not
+        # neighbors of each other
+        neighbors_k = [
+            n for (a, b) in edges
+            for n in ([b] if a == k else [a] if b == k else [])
+        ]
+        for idx_a, i in enumerate(neighbors_k):
+            for j in neighbors_k[idx_a + 1:]:
+                # i and j must NOT be adjacent
+                if (min(i, j), max(i, j)) in edges:
+                    continue
+                # k must NOT be in the separating set of (i, j)
+                sep_key = (min(i, j), max(i, j))
+                if k not in sep_sets.get(sep_key, set()):
+                    directed[(i, k)] = '→'
+                    directed[(j, k)] = '→'
 
     graph = []
     for (i, j) in sorted(edges):
