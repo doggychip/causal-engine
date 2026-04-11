@@ -5,7 +5,7 @@ from __future__ import annotations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from causal_engine.graph import CausalGraph
+    from logic_chain.graph import CausalGraph
 
 
 class InstrumentalVariable:
@@ -41,7 +41,7 @@ class InstrumentalVariable:
         # (c) Z must be d-separated from Y given the empty set
         #     in the graph where X→Y and all X→...→Y paths are removed
         #     (i.e., no backdoor from Z to Y)
-        from causal_engine.graph.causal_graph import CausalGraph
+        from logic_chain.graph.causal_graph import CausalGraph
 
         sub = CausalGraph()
         for name, node in self.graph.nodes.items():

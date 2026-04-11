@@ -1,6 +1,6 @@
 """Tests for causal identification (backdoor, frontdoor, IV)."""
 
-from causal_engine import (
+from logic_chain import (
     CausalGraph, EdgeType, EvidenceStrength,
     BackdoorCriterion, FrontdoorCriterion, InstrumentalVariable,
 )

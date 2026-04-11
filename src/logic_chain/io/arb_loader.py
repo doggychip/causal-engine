@@ -7,9 +7,9 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from causal_engine.graph import CausalGraph
+    from logic_chain.graph import CausalGraph
 
-from causal_engine.graph.types import EdgeType, EvidenceStrength
+from logic_chain.graph.types import EdgeType, EvidenceStrength
 
 
 def load_arb_causal_data(graph: "CausalGraph",

@@ -1,6 +1,6 @@
 """Tests for causal graph and d-separation."""
 
-from causal_engine import CausalGraph, EdgeType, EvidenceStrength
+from logic_chain import CausalGraph, EdgeType, EvidenceStrength
 
 
 class TestCausalGraph:

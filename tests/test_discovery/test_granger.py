@@ -1,7 +1,7 @@
 """Tests for Granger causality."""
 
 import numpy as np
-from causal_engine.discovery import granger_causality_test
+from logic_chain.discovery import granger_causality_test
 
 
 def test_granger_detects_causal_signal():

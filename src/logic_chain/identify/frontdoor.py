@@ -6,7 +6,7 @@ from itertools import combinations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from causal_engine.graph import CausalGraph
+    from logic_chain.graph import CausalGraph
 
 
 class FrontdoorCriterion:
@@ -38,7 +38,7 @@ class FrontdoorCriterion:
                 # Actually for frontdoor, we need no confounding X↔M
                 # This is checked via: no backdoor path from X to M
                 # i.e., in graph without X→M edges, X and M are d-separated
-                from causal_engine.graph.causal_graph import CausalGraph
+                from logic_chain.graph.causal_graph import CausalGraph
                 sub = CausalGraph()
                 for name, node in self.graph.nodes.items():
                     sub.add_node(name, node.description, node.domain, node.node_type)
@@ -56,7 +56,7 @@ class FrontdoorCriterion:
         for m in mediator_set:
             if not self.graph.is_d_separated(m, outcome, {treatment}):
                 # Check in graph without M→Y edges
-                from causal_engine.graph.causal_graph import CausalGraph
+                from logic_chain.graph.causal_graph import CausalGraph
                 sub = CausalGraph()
                 for name, node in self.graph.nodes.items():
                     sub.add_node(name, node.description, node.domain, node.node_type)

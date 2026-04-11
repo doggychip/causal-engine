@@ -1,6 +1,6 @@
-"""causal-engine: Standalone causal inference library.
+"""logic-chain: Standalone causal inference library.
 
-Discovery → Graph → Identify → Estimate → Refute
+Discovery → Graph → Identify → Estimate → Refute → Predict
 """
 
 from .graph.types import EdgeType, EvidenceStrength, CausalEdge, CausalNode
@@ -16,6 +16,8 @@ from .refute.placebo import PlaceboTreatmentRefuter
 from .refute.random_common_cause import RandomCommonCauseRefuter
 from .refute.data_subset import DataSubsetRefuter
 from .refute.bootstrap import BootstrapRefuter
+from .predict.types import Observation, Prediction, PropagationConfig
+from .predict.predictor import CausalPredictor
 
 __all__ = [
     # Graph
@@ -29,4 +31,6 @@ __all__ = [
     # Refute
     "PlaceboTreatmentRefuter", "RandomCommonCauseRefuter",
     "DataSubsetRefuter", "BootstrapRefuter",
+    # Predict
+    "Observation", "Prediction", "PropagationConfig", "CausalPredictor",
 ]

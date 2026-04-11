@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 
 import pandas as pd
 
-from causal_engine.estimate.base import CausalEstimate, CausalEstimand, CausalEstimator
+from logic_chain.estimate.base import CausalEstimate, CausalEstimand, CausalEstimator
 
 
 @dataclass

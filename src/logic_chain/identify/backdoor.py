@@ -6,7 +6,7 @@ from itertools import combinations
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from causal_engine.graph import CausalGraph
+    from logic_chain.graph import CausalGraph
 
 
 class BackdoorCriterion:
@@ -49,8 +49,8 @@ class BackdoorCriterion:
         We check this by creating a graph without treatment→child edges
         and testing d-separation.
         """
-        from causal_engine.graph.causal_graph import CausalGraph
-        from causal_engine.graph.types import EdgeType
+        from logic_chain.graph.causal_graph import CausalGraph
+        from logic_chain.graph.types import EdgeType
 
         # Build graph without outgoing edges from treatment
         sub = CausalGraph()

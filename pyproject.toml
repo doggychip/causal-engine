@@ -1,5 +1,5 @@
 [project]
-name = "causal-engine"
+name = "logic-chain"
 version = "0.1.0"
 description = "Standalone causal inference engine: discovery, identification, estimation, refutation"
 readme = "README.md"
@@ -37,6 +37,10 @@ Issues = "https://github.com/doggychip/causal-engine/issues"
 
 [project.scripts]
 causal-engine = "causal_engine.cli:main"
+
+[project.scripts]
+logic-chain = "logic_chain.zhihuiti.cli:main"
+logic-chain-mcp = "logic_chain.mcp.server:main"
 
 [build-system]
 requires = ["setuptools>=68"]

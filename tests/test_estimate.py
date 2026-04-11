@@ -3,7 +3,7 @@
 import numpy as np
 import pytest
 
-from causal_engine import (
+from logic_chain import (
     CausalEstimand,
     PropensityScoreMatching, InverseProbabilityWeighting,
     DoublyRobustEstimator, DoubleMLEstimator,
